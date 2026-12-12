@@ -1,0 +1,40 @@
+{
+  "commands": {
+    "online": ["Connexion", "info", "binary"],
+    "detail": ["Diagnostic", "info", "string"],
+    "level": ["Niveau", "info", "numeric", "%"],
+    "state": ["État", "info", "binary"],
+    "position": ["Fermeture", "info", "numeric", "%"],
+    "tilt": ["Inclinaison Lutron", "info", "numeric", "%"],
+    "event": ["Dernier événement", "info", "string"],
+    "occupancy": ["Occupation", "info", "string"],
+    "speed": ["Vitesse", "info", "string"],
+    "on": ["Allumer", "action", "other"],
+    "off": ["Éteindre", "action", "other"],
+    "setlevel": ["Régler le niveau", "action", "slider", "%", "level"],
+    "open": ["Ouvrir", "action", "other"],
+    "close": ["Fermer", "action", "other"],
+    "stop": ["Arrêter", "action", "other"],
+    "setposition": ["Régler la fermeture", "action", "slider", "%", "position"],
+    "settilt": ["Régler l’inclinaison", "action", "slider", "%", "tilt"],
+    "setspeed": ["Choisir la vitesse", "action", "select", "", "speed"],
+    "tap": ["Appui bref", "action", "other"],
+    "activate": ["Activer la scène", "action", "other"]
+  },
+  "roles": {
+    "bridge": ["Passerelle", "online", "detail"],
+    "dimmer": ["Variateur", "level", "on", "off", "setlevel"],
+    "switch": ["Sortie tout ou rien", "state", "on", "off"],
+    "led": ["Voyant de clavier", "state"],
+    "shade": ["Store positionnable", "position", "open", "close", "stop", "setposition"],
+    "motor": ["Store sans retour de position", "open", "close", "stop"],
+    "tilt": ["Orientation des lames", "tilt", "settilt"],
+    "fan": ["Ventilateur", "speed", "setspeed"],
+    "button": ["Bouton de clavier", "event", "tap"],
+    "buttonInfo": ["Bouton physique", "event"],
+    "scene": ["Scène programmée", "activate"],
+    "group": ["Groupe de présence", "occupancy"],
+    "contact": ["Contact d’entrée", "state"],
+    "observe": ["Sortie à identifier", "level"]
+  }
+}

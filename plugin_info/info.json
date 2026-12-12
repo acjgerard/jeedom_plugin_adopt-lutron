@@ -1,0 +1,15 @@
+{
+  "id": "adoptlutron",
+  "name": "Lutron",
+  "description": { "fr_FR": "Intégration locale des éclairages, stores et commandes Lutron par LIP ou LEAP. Découverte, retours d’état et diagnostic de mise en service." },
+  "author": "adoptelec.com",
+  "licence": "AGPL",
+  "require": "3.3",
+  "category": "automation protocol",
+  "language": ["fr_FR"],
+  "hasDependency": true,
+  "hasOwnDeamon": true,
+  "version": "0.0.1",
+  "versionDate": "2019-12-03",
+  "documentation": ""
+}

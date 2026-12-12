@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lutron pour Jeedom · Guide de premier essai</title>
+<style>
+:root{color-scheme:light;--red:#990000;--ink:#17232e;--muted:#465965;--rule:#d3dadd}
+*{box-sizing:border-box}body{margin:0;background:#ecefee;color:var(--ink);font:15px/1.43 "DejaVu Sans",Arial,sans-serif}
+main{max-width:820px;margin:20px auto}.sheet{background:white;padding:38px 46px;margin:0 0 20px}
+header{border-top:5px solid var(--red);padding-top:13px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}
+header strong{letter-spacing:.03em;color:var(--red)}h1{font-size:35px;line-height:1.13;margin:20px 0 9px;letter-spacing:-.04em}
+h2{font-size:19px;color:var(--red);margin:18px 0 6px;line-height:1.18}
+p{margin:5px 0 8px}table{width:100%;border-collapse:collapse;font-size:.95em}th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--rule)}
+th{background:#edf1f0;font-size:.91em}td:first-child{font-weight:600}code,pre{font-family:"DejaVu Sans Mono",monospace;font-size:.9em}pre{padding:9px 12px;background:#f3f5f4;white-space:pre-wrap;overflow-wrap:anywhere}
+.note{border-left:3px solid var(--red);padding:4px 12px;background:#f8f3f0}.note p{margin:3px 0}
+a{color:var(--red)}footer{margin-top:16px;border-top:1px solid var(--rule);padding-top:7px;color:var(--muted);font-size:11px}
+@media(max-width:600px){main{margin:0}.sheet{padding:19px 16px}th,td{padding:5px 4px}h1{font-size:27px}}
+@page{size:A4;margin:10mm 13mm}
+@media print{body{background:white;font-size:9.5pt;line-height:1.28;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;margin:0}.sheet{padding:0;margin:0;break-after:page}.sheet:last-child{break-after:auto}header{font-size:8.5pt}h1{font-size:24pt;margin:8px 0 5px}h2{font-size:13.5pt;margin:10px 0 4px}p{margin:4px 0 6px}th,td{padding:4px 5px}pre{margin:5px 0}footer{margin-top:10px;font-size:8pt}h2{break-after:avoid}tr,.note{break-inside:avoid}}
+</style></head><body><main>
+<section class="sheet"><header><strong>AdoptElec</strong><span>Jeedom · adoptlutron · 0.1.0</span></header>
+<h1>Premier essai chez le client</h1>
+<p>Objectif de la visite&nbsp;: identifier le processeur, voir une lampe réagir dans Jeedom, puis commander cette même lampe depuis sa tuile. Le plugin communique directement sur le réseau local.</p>
+<h2>Avant de partir</h2>
+<p>Demander une photo de l’étiquette du <strong>processeur ou répéteur principal</strong>, son adresse IP, une lampe que le collègue peut manipuler et l’accès au boîtier. Pour RadioRA 2 ou HomeWorks QS, demander le compte d’intégration et le rapport d’identifiants.</p>
+<p>Dans Jeedom, ouvrir <strong>Plugins → Gestion des plugins → + Plugins</strong>. Choisir la source <strong>Fichier</strong>, saisir l’ID logique <code>adoptlutron</code>, envoyer <code>adoptlutron.zip</code> et valider. Si la source manque, l’activer dans <strong>Réglages → Système → Configuration → Mises à jour/Market</strong>, rubrique des dépôts. Activer ensuite le plugin dans <strong>Plugins → Gestion des plugins</strong>.</p>
+<p>Ouvrir <strong>Plugins → Protocole domotique → Lutron</strong>. Choisir <strong>Démonstration locale</strong>, enregistrer, puis <strong>Recharger la liste</strong>. Le curseur du plafonnier et la position du store doivent répondre. Cliquer sur <strong>Vérifier LEAP</strong>. Si nécessaire, lancer <strong>Préparer les dépendances LEAP</strong> avec Internet, puis refaire la vérification avant le déplacement.</p>
+<h2>Choisir la connexion sur place</h2>
+<table><thead><tr><th>Étiquette sur le matériel</th><th>Mode à essayer</th><th>Ce qu’il faut obtenir</th></tr></thead><tbody>
+<tr><td>RadioRA 2 Main Repeater<br>HomeWorks QS</td><td>LIP · TCP 23</td><td>Compte d’intégration Telnet actif. Rapport ou Integration ID pour les points.</td></tr>
+<tr><td>Caséta Smart Hub / Bridge<br>Caséta Pro / RA2 Select</td><td>LEAP · TCP 8081</td><td>Accès physique pour l’appairage sur 8083. LIP peut aussi être disponible sur Pro et RA2 Select.</td></tr>
+<tr><td>RadioRA 3<br>HomeWorks QSX · HQP7</td><td>LEAP · TCP 8081</td><td>Accès au bouton d’appairage du processeur, puis inventaire automatique.</td></tr>
+<tr><td>Athena</td><td>LEAP · expérimental</td><td>Chemin vérifié avec des réponses de référence. Confirmer les types de zones du projet.</td></tr>
+</tbody></table>
+<p>Saisir l’IP ou utiliser <strong>Rechercher une passerelle (mDNS)</strong> sur le même réseau. <strong>Tester les ports</strong> vérifie uniquement leur accessibilité depuis Jeedom. Enregistrer en laissant <strong>Autoriser les commandes</strong> décoché.</p>
+<h2>Établir la première liaison</h2>
+<p><strong>LIP.</strong> Renseigner le compte d’intégration défini dans le projet Lutron. Dès que le diagnostic indique «&nbsp;Session LIP authentifiée&nbsp;», cliquer sur <strong>Lire DbXmlInfo.xml</strong>. Si le processeur ne publie pas ce fichier, actionner la lampe au mur. Sa sortie apparaît en observation. Le rapport, le CSV ou la saisie manuelle permettent ensuite de lui attribuer le bon type.</p>
+<p><strong>LEAP.</strong> Cliquer sur <strong>Appairer le processeur</strong>. Attendre l’invite dans le diagnostic et actionner le bouton d’appairage indiqué pour ce modèle. Sur un Smart Bridge Caséta, c’est le petit bouton au dos. Utiliser uniquement le geste d’association prévu par Lutron. Attendre «&nbsp;Inventaire reçu&nbsp;», puis cliquer sur <strong>Recharger la liste</strong>.</p>
+<div class="note"><p><strong>Essai décisif.</strong> Faire varier la lampe au mur, vérifier son niveau dans Jeedom, noter sa valeur initiale. Après accord, autoriser les commandes, enregistrer, envoyer une valeur différente et vérifier le retour physique et le retour Jeedom. Rétablir la valeur de départ et remettre la connexion en lecture seule à la fin de l’essai.</p></div>
+<footer>Guide terrain · Installation et connexion · 1 / 2</footer></section>
+
+<section class="sheet"><header><strong>AdoptElec</strong><span>Lutron · Guide de premier essai</span></header>
+<h1>Points et diagnostic</h1>
+<table><thead><tr><th>Équipement Jeedom</th><th>Informations et actions selon le modèle</th></tr></thead><tbody>
+<tr><td>Éclairage, relais</td><td>Niveau et curseur 0–100&nbsp;% pour un variateur. État, marche et arrêt pour une sortie tout ou rien.</td></tr>
+<tr><td>Stores et lames</td><td>Ouvrir, fermer et arrêter. Sur un store positionnable, <strong>0&nbsp;% = ouvert et 100&nbsp;% = fermé</strong>. Inclinaison sur les profils LEAP dédiés. Un moteur trois ordres ne fournit pas de position.</td></tr>
+<tr><td>Claviers, Pico, voyants</td><td>Appuis utilisables en scénario. Appui simulé sur boutons LIP déclarés et claviers LEAP des processeurs compatibles. Voyants en lecture.</td></tr>
+<tr><td>Présence et contacts</td><td>Groupe occupé, libre ou inconnu. Contact LIP ouvert ou fermé sur composant déclaré, dès le premier événement.</td></tr>
+<tr><td>Scènes et ventilateurs</td><td>Activation des scènes LEAP exposées ou des touches programmées. Choix de vitesse sur les ventilateurs LEAP reconnus.</td></tr>
+<tr><td>Passerelle</td><td>Connexion et diagnostic utilisables dans un scénario Jeedom. Pendant une coupure, les points gardent leur dernière valeur connue.</td></tr>
+</tbody></table>
+<h2>Importer un point LIP</h2>
+<p>Dans <strong>Points LIP</strong>, charger un <code>DbXmlInfo.xml</code>, un rapport JSON <code>LIPIdList</code> ou un CSV séparé par des points-virgules. Un PDF de rapport se consulte pour la saisie manuelle. Exemple fictif à remplacer par les valeurs du projet&nbsp;:</p>
+<pre>type;id;composant;nom;piece
+dimmer;12;;Plafonnier;Atelier
+shade;18;;Store;Bureau
+button;7;2;Accueil;Entrée</pre>
+<p>Types CSV&nbsp;: <code>dimmer</code>, <code>switch</code>, <code>shade</code>, <code>button</code>, <code>led</code>, <code>contact</code>, <code>group</code>, <code>observe</code>. Pour une touche, un voyant ou un contact, renseigner l’ID du clavier/module <em>et</em> le numéro de composant. Réimporter conserve l’ID Jeedom. Les zones JSON sans type restent en observation.</p>
+<h2>Si quelque chose bloque</h2>
+<table><thead><tr><th>Observation</th><th>Contrôle à faire sur place</th></tr></thead><tbody>
+<tr><td>Aucune découverte</td><td>Relever l’IP dans le routeur ou le logiciel Lutron. Le multicast mDNS peut rester dans le VLAN. Tester les ports depuis le plugin.</td></tr>
+<tr><td>Port ouvert, hors ligne</td><td>LIP&nbsp;: confirmer l’activation et le compte d’intégration. LEAP&nbsp;: vérifier les dépendances, 8081 et 8083, puis l’appairage physique. Une ancienne association refusée peut être renouvelée depuis le même bouton.</td></tr>
+<tr><td>En ligne, aucun point</td><td>LIP&nbsp;: manipuler une sortie connue ou saisir son ID. LEAP&nbsp;: attendre la fin d’inventaire et recharger la liste. Consulter le journal pour les types de zones sans profil.</td></tr>
+<tr><td>Valeur figée ou ordre refusé</td><td>Vérifier la connexion, la lecture seule, le type de point et la valeur au mur. Pour tester la reprise, couper uniquement le lien de test Jeedom, puis le rétablir. Les ordres interrompus ne sont pas rejoués.</td></tr>
+</tbody></table>
+<p><strong>À rapporter.</strong> Photo de la référence, version du processeur si disponible, action essayée et heure. <strong>Exporter le diagnostic</strong> enregistre les derniers états et identifiants techniques, sans mot de passe ni certificat. Logs Jeedom&nbsp;: <code>adoptlutron</code> et <code>adoptlutron_dep</code>.</p>
+<p><strong>Périmètre 0.1.0.</strong> Une connexion active. Jeedom 4.4 minimum, démo et LIP dès Python 3.8, LEAP dès Python 3.11. HomeWorks série 4/8, RadioRA Classic, liaisons série, thermostats et réglage des couleurs restent hors périmètre. Une adresse stable préserve l’association aux équipements.</p>
+<footer>Guide terrain · Commandes et diagnostic · 2 / 2 &nbsp;·&nbsp; <a href="https://assets.lutron.com/a/documents/040249.pdf">Protocole Lutron 040249</a> · <a href="https://www.openhab.org/addons/bindings/lutron/">openHAB</a> · <a href="https://www.home-assistant.io/integrations/lutron_caseta/">Home Assistant</a></footer>
+</section></main></body></html>
