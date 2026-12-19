@@ -1,7 +1,7 @@
 {
   "id": "adoptlutron",
   "name": "Lutron",
-  "description": { "fr_FR": "Intégration locale des éclairages, stores et commandes Lutron par LIP ou LEAP. Découverte, retours d’état et diagnostic de mise en service." },
+  "description": { "fr_FR": "Integration de Lutron dans Jeedom, Attention le plugin n'a jamais pu être testé, Lutron a été remplacé sur ce projet" },
   "author": "adoptelec.com",
   "licence": "AGPL",
   "require": "3.3",
