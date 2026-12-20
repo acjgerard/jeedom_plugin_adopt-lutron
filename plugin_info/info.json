@@ -1,0 +1,25 @@
+{
+  "id": "adoptlutron",
+  "name": "Lutron",
+  "description": { "fr_FR": "Integration de Lutron dans Jeedom, Attention le plugin n'a jamais pu être testé, Lutron a été remplacé sur ce projet" },
+  "author": "adoptelec.com",
+  "licence": "AGPL",
+  "require": "3.3",
+  "category": "automation protocol",
+  "language": ["fr_FR"],
+  "hasDependency": true,
+  "hasOwnDeamon": true,
+  "version": "0.0.1",
+  "versionDate": "2019-12-03",
+  "documentation": "https://www.a-gerard.fr/catalogues/documentation/adoptlutron.html",
+  "documentation_beta": "https://www.a-gerard.fr/catalogues/documentation/adoptlutron.html",
+  "changelog": "",
+  "changelog_beta": "",
+  "compatibility": [
+    "smart",
+    "rpi",
+    "docker",
+    "diy",
+    "mobile"
+     ],
+}
