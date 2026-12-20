@@ -11,8 +11,8 @@
   "hasOwnDeamon": true,
   "version": "0.0.1",
   "versionDate": "2019-12-03",
-  "documentation": "https://www.a-gerard.fr/catalogues/documentation/adoptlutron.html",
-  "documentation_beta": "https://www.a-gerard.fr/catalogues/documentation/adoptlutron.html",
+  "documentation": "https://www.a-gerard.fr/catalogues/plugins.html#lutron",
+  "documentation_beta": "https://www.a-gerard.fr/catalogues/plugins.html#lutron",
   "changelog": "",
   "changelog_beta": "",
   "compatibility": [
