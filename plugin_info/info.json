@@ -1,7 +1,7 @@
 {
   "id": "adoptlutron",
   "name": "Lutron",
-  "description": { "fr_FR": "Integration de Lutron dans Jeedom, Attention le plugin n'a jamais pu être testé, Lutron a été remplacé sur ce projet" },
+  "description": { "fr_FR": "Integration de Lutron dans Jeedom, Attention le plugin n'a jamais pu être testé, Lutron a été remplacé sur ce projet https://www.a-gerard.fr/catalogues/plugins.html#lutron " },
   "author": "adoptelec.com",
   "licence": "AGPL",
   "require": "3.3",
